@@ -1,4 +1,4 @@
-const slotPhotoUrldog = "https://i.ibb.co/HL9PgXxC/image-no-bg-preview-carve-photos.png";
+const slotPhotoUrldog = "images/pug.png";
 const symbols = [
     { type: "image", src: slotPhotoUrldog, alt: "Фото" },
     { type: "emoji", value: "🦴" },
@@ -9,7 +9,7 @@ const symbols = [
     { type: "emoji", value: "⭐" }
 ];
 const pugSymbol = { type: "image", src: slotPhotoUrldog, alt: "Джекпот" };
-const pugImgUrl = "https://i.ibb.co/HL9PgXxC/image-no-bg-preview-carve-photos.png";
+const pugImgUrl = "images/pug.png";
 
 const reel1 = document.getElementById("reel1");
 const reel2 = document.getElementById("reel2");
@@ -22,29 +22,85 @@ const trackedSections = document.querySelectorAll("#about, #achievements, #slot,
 const certificateSlider = document.getElementById("certificateSlider");
 const slidePhotoLink = document.getElementById("slidePhotoLink");
 const slideImage = document.getElementById("slideImage");
+const slideCaption = document.getElementById("slideCaption");
 const prevSlideBtn = document.getElementById("prevSlide");
 const nextSlideBtn = document.getElementById("nextSlide");
 
 const certificateSlides = [
     {
-        title: "В«РҐР°РєР°С‚РѕРЅВ»",
-        image: "https://placehold.co/1200x720/0b0b0d/ffd35a?text=Hackathon",
-        link: "https://placehold.co/1200x720/0b0b0d/ffd35a?text=Hackathon"
+        title: "Сертификат участника Хакатона «Амурский код»",
+        image: "images/cert-01.jpg",
+        link: "images/cert-01.jpg"
     },
     {
-        title: "Р РµРіРёРѕРЅР°Р»СЊРЅС‹Р№ С‡РµРјРїРёРѕРЅР°С‚ В«РџСЂРѕС„РµСЃСЃРёРѕРЅР°Р»С‹В»",
-        image: "https://placehold.co/1200x720/0b0b0d/ffd35a?text=Professionals",
-        link: "https://placehold.co/1200x720/0b0b0d/ffd35a?text=Professionals"
+        title: "Сертификат STEM-фестиваля «Make It!» (БГПУ), 2025",
+        image: "images/cert-02.jpg",
+        link: "images/cert-02.jpg"
     },
     {
-        title: "Р¤РµСЃС‚РёРІР°Р»СЊ РєСЂРµР°С‚РёРІР°",
-        image: "https://placehold.co/1200x720/0b0b0d/ffd35a?text=Creative+Fest",
-        link: "https://placehold.co/1200x720/0b0b0d/ffd35a?text=Creative+Fest"
+        title: "Грамота за I место в олимпиаде «Олимпийские знатоки» (Абилимпикс), 2026",
+        image: "images/cert-03.jpg",
+        link: "images/cert-03.jpg"
     },
     {
-        title: "В«РњРѕР»РѕРґРѕР№ РІРµР±-РґРёР·Р°Р№РЅВ»",
-        image: "https://placehold.co/1200x720/0b0b0d/ffd35a?text=Young+Web+Design",
-        link: "https://placehold.co/1200x720/0b0b0d/ffd35a?text=Young+Web+Design"
+        title: "Диплом II степени — фотокросс «Что бы я делал без сети Интернет?», 2024",
+        image: "images/cert-04.jpg",
+        link: "images/cert-04.jpg"
+    },
+    {
+        title: "Грамота за II место в турнире по волейболу, 2026",
+        image: "images/cert-05.jpg",
+        link: "images/cert-05.jpg"
+    },
+    {
+        title: "Сертификат конкурса компьютерной графики «Победа-80!»",
+        image: "images/cert-06.jpg",
+        link: "images/cert-06.jpg"
+    },
+    {
+        title: "Сертификат «Отличник» — тест по информатике «Мультимедиа», 2026",
+        image: "images/cert-07.jpg",
+        link: "images/cert-07.jpg"
+    },
+    {
+        title: "Сертификат «Отличник» — викторина «Наука вокруг нас», 2026",
+        image: "images/cert-08.jpg",
+        link: "images/cert-08.jpg"
+    },
+    {
+        title: "Сертификат викторины «Покоряющие космос. Кузбасс на орбите» (11 из 11)",
+        image: "images/cert-09.jpg",
+        link: "images/cert-09.jpg"
+    },
+    {
+        title: "Сертификат конкурса талантов «Рояль в кустах», 2024",
+        image: "images/cert-10.jpg",
+        link: "images/cert-10.jpg"
+    },
+    {
+        title: "Сертификат участника блиц-турнира по шахматам «Связь поколений», 2024",
+        image: "images/cert-11.jpg",
+        link: "images/cert-11.jpg"
+    },
+    {
+        title: "Диплом за участие в смотре-конкурсе строя и песни, 2026",
+        image: "images/cert-12.jpg",
+        link: "images/cert-12.jpg"
+    },
+    {
+        title: "Сертификат участника лёгкоатлетической эстафеты 4×100 м, 2026",
+        image: "images/cert-13.jpg",
+        link: "images/cert-13.jpg"
+    },
+    {
+        title: "Грамота за участие в акции «Город берегу», 2024",
+        image: "images/cert-14.jpg",
+        link: "images/cert-14.jpg"
+    },
+    {
+        title: "Благодарность колледжа, 2025",
+        image: "images/cert-15.jpg",
+        link: "images/cert-15.jpg"
     }
 ];
 
@@ -138,10 +194,13 @@ function showJackpotMessage() {
 }
 
 async function regularSpin() {
-    const finalSymbols = Array.from(
-        { length: 3 },
-        () => symbols[Math.floor(Math.random() * symbols.length)]
-    );
+    const randomSymbol = () => symbols[Math.floor(Math.random() * symbols.length)];
+    const finalSymbols = [randomSymbol(), randomSymbol(), randomSymbol()];
+
+    // Три одинаковых символа бывают только при настоящем джекпоте
+    while (finalSymbols[0] === finalSymbols[1] && finalSymbols[1] === finalSymbols[2]) {
+        finalSymbols[2] = randomSymbol();
+    }
 
     await animateReel(reel1, finalSymbols[0]);
     await animateReel(reel2, finalSymbols[1]);
@@ -189,20 +248,28 @@ function showCertificateSlide(index) {
     slideImage.src = slide.image;
     slideImage.alt = slide.title;
     slidePhotoLink.href = slide.link;
+    slideCaption.textContent = `${nextIndex + 1} / ${certificateSlides.length} · ${slide.title}`;
 
     window.setTimeout(() => {
         certificateSlider.classList.remove("is-glitch");
     }, 440);
 }
 
-function restartCertificateAutoplay() {
+function stopCertificateAutoplay() {
     clearInterval(certificateSlideTimer);
+    certificateSlideTimer = null;
+}
+
+function restartCertificateAutoplay() {
+    stopCertificateAutoplay();
     certificateSlideTimer = setInterval(() => {
         showCertificateSlide(currentCertificateSlide + 1);
     }, 5200);
 }
 
 if (certificateSlider) {
+    slideCaption.textContent = `1 / ${certificateSlides.length} · ${certificateSlides[0].title}`;
+
     prevSlideBtn.addEventListener("click", () => {
         showCertificateSlide(currentCertificateSlide - 1);
         restartCertificateAutoplay();
@@ -212,6 +279,11 @@ if (certificateSlider) {
         showCertificateSlide(currentCertificateSlide + 1);
         restartCertificateAutoplay();
     });
+
+    certificateSlider.addEventListener("mouseenter", stopCertificateAutoplay);
+    certificateSlider.addEventListener("mouseleave", restartCertificateAutoplay);
+    certificateSlider.addEventListener("focusin", stopCertificateAutoplay);
+    certificateSlider.addEventListener("focusout", restartCertificateAutoplay);
 
     restartCertificateAutoplay();
 }

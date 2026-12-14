@@ -1,4 +1,4 @@
-﻿:root {
+:root {
     --bg: #070707;
     --panel: rgba(19, 19, 22, 0.78);
     --panel-strong: rgba(8, 8, 10, 0.92);
@@ -17,10 +17,6 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 body {
@@ -145,15 +141,6 @@ a {
     display: grid;
     align-items: center;
     justify-items: start;
-}
-
-.dog-label {
-    margin-top: 12px;
-    font-size: 0.9rem; 
-    background: #f5b64220; 
-    display: inline-block;
-    padding: 6px 18px;
-    border-radius: 50px;
 }
 
 .dog-stage::before,
@@ -417,7 +404,6 @@ h2 {
 .mini-slot {
     position: relative;
     display: block;
-    min-height: 100%;
     height: 100%;
     min-height: 260px;
     overflow: hidden;
@@ -531,7 +517,7 @@ h2 {
 .slide-photo-link {
     position: relative;
     display: block;
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 16 / 9;
     min-height: 280px;
     overflow: hidden;
     background: #050505;
@@ -568,7 +554,7 @@ h2 {
 .slide-image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
     transition: transform 0.35s ease, filter 0.35s ease;
 }
@@ -597,6 +583,22 @@ h2 {
     font-size: 0.78rem;
     font-weight: 900;
     text-transform: uppercase;
+}
+
+.slide-caption {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 3;
+    max-width: calc(100% - 190px);
+    padding: 9px 11px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    background: rgba(0,0,0,0.68);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.3;
 }
 
 .slide-controls {
@@ -822,7 +824,7 @@ h2 {
     border-radius: 8px;
     background: rgba(255,255,255,0.07);
     color: var(--gold);
-    font-weight: 1000;
+    font-weight: 900;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     cursor: pointer;
@@ -876,7 +878,7 @@ h2 {
     color: #120b05;
     background: linear-gradient(135deg, var(--green), var(--gold) 44%, var(--orange));
     font-size: 1rem;
-    font-weight: 1000;
+    font-weight: 900;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     cursor: pointer;
@@ -935,8 +937,14 @@ h2 {
     background: rgba(255,255,255,0.07);
     color: var(--text);
     font-size: 1.2rem;
-    font-weight: 1000;
+    font-weight: 900;
     transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.social-text {
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
 }
 
 .social:hover {
@@ -990,7 +998,7 @@ footer {
     color: #150c03;
     box-shadow: 0 0 70px rgba(255, 211, 90, 0.75);
     text-align: center;
-    font-weight: 1000;
+    font-weight: 900;
     text-transform: uppercase;
     animation: jackpotPop 1.9s ease forwards;
 }
@@ -1061,8 +1069,14 @@ footer {
     }
 
     .slide-photo-link {
-        aspect-ratio: 4 / 3;
-        min-height: 220px;
+        aspect-ratio: 1 / 1;
+        min-height: 300px;
+    }
+
+    .slide-caption {
+        right: 14px;
+        bottom: 58px;
+        max-width: none;
     }
 
     .slot-top {
